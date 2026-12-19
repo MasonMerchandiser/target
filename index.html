@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout Cheer • Service &amp; Engagement</title>
+
+  <!-- EDITING GUIDE
+    Search for the numbered headings below.
+    1. Team messages and rewards
+    2. Quiz questions (five lanes of four)
+    3. Layout and colors
+    4. Gift animation
+    5. Home screen and checkout illustration
+    6. Quiz and progress
+    7. Completion screen
+  -->
+  <script>
+    // 1. Team messages and rewards
+    const teamName = "Service & Engagement 2358";
+    const rewards = ["☕ Starbucks drink", "🥪 Chick-fil-A sandwich", "🎁 Gift card"];
+    const instructions = "Answer all 20 questions, then text Mason a screenshot of your results or show him in person." ;
+    const congratulations = "Thanks for helping make checkout a little brighter!";
+    const claim = "Text Mason a screenshot or show him this screen in person to claim your prize.";
+
+    // 2. Quiz questions
+    // Keep four questions in each lane. Choices are shuffled automatically.
+    // Edit text inside the double quotes. Keep the commas between fields.
+    const lanes = [
+      // Lane 1
+      {
+        title: 'First impressions',
+        questions: [
+          // Question 1
+          {
+            question: "A guest is scanning aisle signs with both hands full. How do you open?",
+            correct: "Can I help you find something?",
+            wrongOne: "You can check the app.",
+            wrongTwo: "The signs are overhead.",
+            tip: "A specific offer makes it easy to ask for help without putting down their bags."
+          },
+          // Question 2
+          {
+            question: "A guest needs batteries for a toy. What do you check first?",
+            correct: "The battery size and quantity on the package",
+            wrongOne: "Which brand sells best",
+            wrongTwo: "The largest pack in stock",
+            tip: "Checking the toy’s requirements can save a second trip."
+          },
+          // Question 3
+          {
+            question: "A guest asks where to find gift bags. You’re covering a register. What helps most?",
+            correct: "Give clear directions and offer to call a teammate",
+            wrongOne: "Leave the register to walk them there",
+            wrongTwo: "Point toward the back",
+            tip: "Make the next step clear while keeping your station covered."
+          },
+          // Question 4
+          {
+            question: "A guest who uses a wheelchair arrives with a friend. Who do you greet and ask about assistance?",
+            correct: "Speak directly to the guest and ask what works for them",
+            wrongOne: "Ask the friend what the guest needs",
+            wrongTwo: "Start moving the chair to help",
+            tip: "Let guests choose what assistance they want."
+          }
+        ]
+      },
+
+      // Lane 2
+      {
+        title: 'Checkout confidence',
+        questions: [
+          // Question 5
+          {
+            question: "The shelf price and register price differ. What comes first?",
+            correct: "Acknowledge the difference and check the item and sign",
+            wrongOne: "Promise the lower price immediately",
+            wrongTwo: "Tell the guest the register is always right",
+            tip: "Verify size, item and offer dates before following your store’s pricing process."
+          },
+          // Question 6
+          {
+            question: "A guest expected a Target Circle deal. What should you check together?",
+            correct: "Offer details and whether their membership was recognized",
+            wrongOne: "Their account password",
+            wrongTwo: "Whether they have a store credit card before checking the offer",
+            tip: "Check eligible items and offer conditions while the guest controls their account."
+          },
+          // Question 7
+          {
+            question: "A guest is buying detergent, bread and eggs. How do you bag them?",
+            correct: "Separate detergent from food and protect fragile items",
+            wrongOne: "Put detergent on top of the bread",
+            wrongTwo: "Pack everything together to use fewer bags",
+            tip: "Keep chemicals away from groceries and prevent crushing."
+          },
+          // Question 8
+          {
+            question: "A guest says someone on the phone demands gift cards to settle a bill. What do you do?",
+            correct: "Pause and discreetly involve a leader before proceeding",
+            wrongOne: "Help read the card numbers over the phone",
+            wrongTwo: "Suggest splitting the purchase",
+            tip: "Urgent demands for gift card numbers are a scam warning. Give the guest room to pause."
+          }
+        ]
+      },
+
+      // Lane 3
+      {
+        title: 'Returns & recovery',
+        questions: [
+          // Question 9
+          {
+            question: "A guest opens with “I’ve already explained this twice.” What do you say?",
+            correct: "I’m sorry you’ve had to repeat it. Let me confirm what we know.",
+            wrongOne: "I wasn’t here earlier.",
+            wrongTwo: "You need to start over.",
+            tip: "Recognize the frustration and build on the details already available."
+          },
+          // Question 10
+          {
+            question: "A gift recipient has no paper receipt. Where do you start?",
+            correct: "Ask about a gift receipt or other available proof and check return options",
+            wrongOne: "Guarantee a cash refund",
+            wrongTwo: "Refuse before checking the item",
+            tip: "Return options vary. Check available documentation and current store guidance first."
+          },
+          // Question 11
+          {
+            question: "You need a leader to resolve a return. How do you hand it off?",
+            correct: "Brief the leader discreetly on the issue and steps tried",
+            wrongOne: "Call out the guest’s details across the counter",
+            wrongTwo: "Walk away as soon as the leader arrives",
+            tip: "A short handoff protects privacy and saves the guest from repeating the story."
+          },
+          // Question 12
+          {
+            question: "A guest says an item was missing from a bag. What is your next step?",
+            correct: "Ask which item and review the purchase through the store process",
+            wrongOne: "Assume they left it in the car",
+            wrongTwo: "Offer a replacement without checking",
+            tip: "Start with neutral questions and verify the transaction before promising a fix."
+          }
+        ]
+      },
+
+      // Lane 4
+      {
+        title: 'Pickup & Drive Up',
+        questions: [
+          // Question 13
+          {
+            question: "A guest arrives with an order confirmation but no ready notice. What do you do?",
+            correct: "Check the order status and explain the next notification",
+            wrongOne: "Promise it will be ready in five minutes",
+            wrongTwo: "Mark it complete so they can leave",
+            tip: "A confirmation tells you an order was placed. Check readiness before giving a pickup estimate."
+          },
+          // Question 14
+          {
+            question: "Two pickup orders have the same last name. What matters most?",
+            correct: "Verify the order using the approved pickup process",
+            wrongOne: "Choose the one with more bags",
+            wrongTwo: "Show both orders to the guest",
+            tip: "Matching names alone can lead to a mix-up and expose another guest’s information."
+          },
+          // Question 15
+          {
+            question: "You find a leaking bottle while staging a pickup. What now?",
+            correct: "Set it aside safely and get help resolving the damaged item",
+            wrongOne: "Double bag it and keep going",
+            wrongTwo: "Remove it without updating anyone",
+            tip: "Prevent further damage and follow the store process to correct the order."
+          },
+          // Question 16
+          {
+            question: "The guest asks you to load bags beside a fragile cake in the trunk. What helps?",
+            correct: "Confirm a safe spot and keep heavy bags away from the cake",
+            wrongOne: "Stack bags on the cake box",
+            wrongTwo: "Move their personal belongings without asking",
+            tip: "Ask before moving belongings and load with the trip home in mind."
+          }
+        ]
+      },
+
+      // Lane 5
+      {
+        title: 'Holiday teamwork',
+        questions: [
+          // Question 17
+          {
+            question: "Checkout lines are growing quickly. What should a call for help include?",
+            correct: "Location, current need and how much help would be useful",
+            wrongOne: "A guest’s name and purchases",
+            wrongTwo: "Just say it’s busy",
+            tip: "A clear request like “Can we get one more cashier at the front?” helps teammates respond."
+          },
+          // Question 18
+          {
+            question: "You spot spilled coffee near the entrance during a rush. What comes first?",
+            correct: "Keep people away and call for cleanup support",
+            wrongOne: "Leave the spill to find supplies without coverage",
+            wrongTwo: "Finish helping the line first",
+            tip: "Keep the area covered while help is on the way and follow spill procedures."
+          },
+          // Question 19
+          {
+            question: "A teammate is taking over your lane. What should you share?",
+            correct: "Any unresolved issue and who is already helping",
+            wrongOne: "Personal opinions about the last guest",
+            wrongTwo: "Nothing until they discover the problem",
+            tip: "A concise handoff keeps the next teammate from duplicating work."
+          },
+          // Question 20
+          {
+            question: "A teammate finds the last toy a guest needed. How do you recognize them?",
+            correct: "Thank them for the specific action and its impact",
+            wrongOne: "Only mention how long it took",
+            wrongTwo: "Wait for the guest to thank them",
+            tip: "Specific recognition shows which behaviors made the guest’s day easier."
+          }
+        ]
+      }
+    ];
+  </script>
+
+  <style>
+    /* 3. Layout and colors */
+    * {
+      box-sizing:border-box;
+    }
+    
+    body {
+      margin:0 auto;
+      padding:0 18px 40px;
+      max-width:900px;
+      background:#faf6eb;
+      color:#153f35;
+      font:16px/1.5 system-ui;
+    }
+    
+    header,section,button,.line {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    
+    header {
+      padding:21px 0;
+      font-weight:800;
+    }
+    
+    button {
+      font:inherit;
+      font-weight:700;
+      color:inherit;
+      background:white;
+      border:1px solid #cddacf;
+      padding:14px 18px;
+      border-radius:15px;
+      cursor:pointer;
+      text-align:left;
+      width:100%;
+      margin:9px 0;
+    }
+    
+    button:hover:enabled {
+      border-color:#12644e;
+      background:#ecf8ee;
+    }
+    
+    button:disabled {
+      cursor:default;
+      background:#f4f1e8;
+      color:#65726b;
+    }
+    
+    header button {
+      width:auto;
+      padding:7px 14px;
+      border-radius:30px;
+      font-size:14px;
+      margin:0;
+    }
+    
+    section {
+      background:#bb2032;
+      color:#fff6df;
+      padding:36px;
+      border-radius:26px;
+      overflow:hidden;
+    }
+    
+    h1,h2 {
+      font-family:Georgia;
+      line-height:1.04;
+      margin:10px 0 16px;
+      letter-spacing:-.04em;
+    }
+    
+    h1 {
+      font-size:clamp(45px,8vw,78px);
+    }
+    
+    h2 {
+      font-size:31px;
+    }
+    
+    small {
+      display:block;
+      font-size:12px;
+      letter-spacing:1.5px;
+      font-weight:800;
+    }
+    
+    svg {
+      width:41%;
+      flex:none;
+    }
+    
+    p {
+      margin:10px 0;
+    }
+    
+    .prizes {
+      display:flex;
+      gap:12px;
+      justify-content:space-around;
+      flex-wrap:wrap;
+      font-size:14px;
+      font-weight:700;
+      padding:19px 0;
+      border-bottom:1px dashed #9aae9f;
+    }
+    
+    .line {
+      margin-top:18px;
+    }
+    
+    span {
+      flex:1;
+    }
+    
+    em {
+      display:block;
+      font-style:normal;
+      font-size:13px;
+      font-weight:500;
+    }
+    
+    b.lane {
+      border-radius:10px;
+      background:#e2efe5;
+      color:#19543f;
+      text-align:center;
+      font-size:21px;
+      line-height:1.1;
+      padding:8px 12px;
+    }
+    
+    i {
+      font:800 10px system-ui;
+      display:block;
+      letter-spacing:1px;
+    }
+    
+    .primary,.primary:hover:enabled {
+      background:#12503e;
+      color:white;
+      justify-content:center;
+    }
+    
+    .card {
+      background:white;
+      border-radius:22px;
+      padding:clamp(18px,5vw,44px);
+      border:1px solid #dedfd4;
+    }
+    
+    .note {
+      background:#e4f2e6;
+      padding:16px;
+      border-radius:12px;
+      margin:14px 0;
+    }
+    
+    .wrong {
+      background:#ffe7dc;
+    }
+    
+    footer {
+      text-align:center;
+      font-size:13px;
+      margin-top:24px;
+    }
+    
+    progress {
+      width:100%;
+      accent-color:#bd2133;
+      margin:14px 0;
+    }
+    
+     @media(max-width:610px) {
+    section {
+      position:relative;
+      padding:23px 18px;
+    }
+    
+    svg {
+      position:absolute;
+      width:38%;
+      right:1%;
+      top:28px;
+    }
+    
+    section p {
+      font-size:14px;
+      max-width:65%;
+    }
+    
+    header {
+      font-size:13px;
+    }
+    
+    .prizes {
+      gap:6px;
+      font-size:12px;
+    }
+    
+    button {
+      padding:12px;
+      font-size:14px;
+    }
+    
+    h2 {
+      font-size:26px;
+    }
+    
+    .line small {
+      font-size:10px;
+    }
+    
+    }
+    
+    body {
+      background:#f7f6f4;
+      color:#272426;
+      border-top:6px solid #c00;
+    }
+    
+    header {
+      color:#b00;
+      justify-content:flex-start;
+      letter-spacing:-.35px;
+    }
+    
+    header:before {
+      content:'';
+      width:34px;
+      height:34px;
+      flex:none;
+      border-radius:100%;
+      background:radial-gradient(#c00 0 23%,white 24% 44%,#c00 45%);
+    }
+    
+    header button {
+      margin-left:auto;
+      color:#a00;
+      border-color:#edbaba;
+    }
+    
+    section {
+      background:radial-gradient(circle at 81% 48%,#ea2828 0 19%,transparent 19.2% 24%,#df1515 24.2% 32%,transparent 32.2%),#c00;
+      color:white;
+      padding:28px 36px;
+    }
+    
+    h1,h2 {
+      font-family:Arial,sans-serif;
+      font-weight:900;
+      letter-spacing:-.055em;
+    }
+    
+    h1 {
+      line-height:.94;
+    }
+    
+    section small {
+      color:white;
+    }
+    
+    section svg {
+      width:45%;
+    }
+    
+    .prizes {
+      background:white;
+      border-bottom:2px dashed #d4cdcb;
+      margin:0 12px;
+      color:#961010;
+      padding:15px 8px;
+    }
+    
+    .line small,small {
+      color:#b00;
+    }
+    
+    .line small:before {
+      content:'';
+      display:block;
+      height:15px;
+      background:repeating-linear-gradient(90deg,#333 0 2px,transparent 2px 4px,#333 4px 5px,transparent 5px 7px,#333 7px 11px,transparent 11px 14px);
+    }
+    
+    button {
+      border-color:#e3dedd;
+      color:#af0000;
+    }
+    
+    button span {
+      color:#292728;
+    }
+    
+    em {
+      color:#726567;
+    }
+    
+    button:disabled {
+      background:#f0eeec;
+      color:#746a68;
+    }
+    
+    button:hover:enabled {
+      background:#fff4f4;
+      border-color:#c00;
+    }
+    
+    b.lane {
+      background:#c00;
+      color:white;
+      border-top:4px solid #ff9999;
+      border-radius:8px;
+      box-shadow:0 2px 0 #900;
+    }
+    
+    :disabled b.lane {
+      background:#776e6b;
+      border-color:#c4bcba;
+      box-shadow:none;
+    }
+    
+    .primary,.primary:hover:enabled {
+      background:#c00;
+    }
+    
+    .card {
+      border-top:6px solid #c00;
+    }
+    
+    progress {
+      accent-color:#c00;
+    }
+    
+    p.note,.wrong {
+      background:#ffeded;
+      color:#862020;
+    }
+    
+    
+    @media(max-width:610px) {
+    section {
+      padding:23px 15px;
+    }
+    
+    section svg {
+      width:42%;
+      right:0;
+      top:24%;
+    }
+    
+    h1 {
+      font-size:clamp(35px,9.7vw,49px);
+    }
+    
+    section small {
+      font-size:10px;
+      letter-spacing:1px;
+    }
+    
+    section p {
+      max-width:57%;
+      font-size:13px;
+    }
+    
+    header {
+      gap:6px;
+    }
+    
+    header:before {
+      width:25px;
+      height:25px;
+    }
+    
+    header button {
+      font-size:12px;
+      padding:7px 10px;
+    }
+    
+    .prizes {
+      margin:0 3px;
+    }
+    
+    .line h2 {
+      font-size:26px;
+    }
+    
+    }
+    
+    /* 4. Gift animation — adjust the timing here. */
+    .receipt {
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .gift {
+      width: min(100%, 300px);
+      display: block;
+      margin: auto;
+    }
+
+    .lid, .box, .medal {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .lid { animation: unwrap 1.8s ease-in-out both; }
+    .box { animation: bounce 1.5s ease both; }
+    .medal { animation: rise 1s .85s both; }
+    .stars { animation: sparkle .9s 1.1s both; }
+
+    @keyframes unwrap {
+      0%, 35% { transform: translateY(0); }
+      15%, 45% { transform: translateY(-6px) rotate(5deg); }
+      25% { transform: rotate(-5deg); }
+      70% { transform: translate(48px,-85px) rotate(32deg); }
+      100% { transform: translate(101px,49px) rotate(70deg) scale(.7); }
+    }
+
+    @keyframes bounce {
+      0%, 40%, 100% { transform: translateY(0); }
+      23%, 53% { transform: translateY(-5px); }
+      70% { transform: translateY(3px) scaleY(.93); }
+    }
+
+    @keyframes rise {
+      0% { opacity: 0; transform: translateY(100px) scale(.3); }
+      70% { opacity: 1; transform: translateY(-8px) scale(1.08); }
+      100% { opacity: 1; transform: none; }
+    }
+
+    @keyframes sparkle {
+      from { opacity: 0; transform: translateY(34px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gift * { animation: none; }
+      .lid { transform: translate(101px,49px) rotate(70deg) scale(.7); }
+      .replay { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span id="team"></span>
+    <button onclick="rules()">How to play</button>
+  </header>
+  <main id="app"></main>
+  <footer>
+  
+  <p>Reloading starts a new quiz.</p>
+  <p>Unofficial Target Website. Not for resale or re-use. Will be deleted 12/25</p>
+  <p>https://opensource.target.com/Terms</p>
+  
+  </footer>
+
+  <!-- 5. Home screen and checkout illustration -->
+  <template id="checkout">
+    <section>
+      <div>
+        <small>FRONT END TRIVIA</small>
+        <h1>Checkout<br>Cheer!</h1>
+        <p>20 questions.<br>Play in any order.</p>
+      </div>
+      <svg viewBox="0 0 360 285" aria-hidden="true">
+      <defs>
+      <g id="spark">
+      <path d="M0 -16 Q2 -2 13 0 Q2 2 0 16 Q-2 2 -13 0 Q-2 -2 0 -16" fill="#ffdc86"/>
+      </g>
+      <g id="bull">
+      <circle r="27" fill="#c00"/>
+      <circle r="18" fill="white"/>
+      <circle r="9" fill="#c00"/>
+      </g>
+      </defs>
+      <ellipse cx="182" cy="259" rx="166" ry="15" fill="#9b0000"/>
+      <path stroke="#473638" stroke-width="10" d="M284 69V180"/>
+      <rect x="244" y="10" width="80" height="78" rx="14" fill="#8d0000"/>
+      <rect x="244" y="6" width="80" height="76" rx="14" fill="white"/>
+      <rect x="250" y="12" width="68" height="64" rx="10" fill="#ce0000"/>
+      <text x="284" y="62" fill="white" font-family="Arial" font-size="51" font-weight="bold" text-anchor="middle">4</text>
+      <path d="M34 186H324V245Q324 259 310 259H48Q34 259 34 245Z" fill="#fff5e8"/>
+      <path d="M34 202H324V214H34Z" fill="#edcebd"/>
+      <rect x="20" y="174" width="319" height="28" rx="9" fill="#342d34"/>
+      <path d="M34 183H322" stroke="#645861" stroke-width="6" stroke-linecap="round"/>
+      <g transform="translate(183 236) scale(.69)">
+      <use href="#bull"/>
+      </g>
+      <path d="M216 125V166H189V174H255V166H232V125" fill="#302a30"/>
+      <g transform="rotate(6 210 112)">
+      <rect x="165" y="79" width="100" height="71" rx="9" fill="#322d34"/>
+      <rect x="172" y="86" width="86" height="56" rx="4" fill="#fffaf5"/>
+      <path stroke="#c00" stroke-width="7" d="M180 99H250"/>
+      <path stroke="#bcb6ae" stroke-width="5" d="M181 113H216M181 125H205"/>
+      <path stroke="#27835d" stroke-width="5" fill="none" d="M228 120l6 6 14-16"/>
+      </g>
+      <path d="M62 96V71C62 27 118 27 118 71V96" fill="none" stroke="#fff5ea" stroke-width="9"/>
+      <path d="M32 79H140L150 174H23Z" fill="#fff"/>
+      <path d="M140 79L158 91L169 174H150Z" fill="#f3c5ba"/>
+      <use href="#bull" x="87" y="126"/>
+      <rect x="120" y="136" width="63" height="38" fill="#ffcf67"/>
+      <path stroke="#ad0000" stroke-width="9" d="M151 136V174M117 140H186"/>
+      <path d="M151 136C106 129 139 99 151 136C160 100 195 128 151 136" fill="none" stroke="#ae0000" stroke-width="6"/>
+      <use href="#spark" x="33" y="34"/>
+      <use href="#spark" x="197" y="41"/>
+      <use href="#spark" x="322" y="130"/>
+      </svg>
+    </section>
+  </template>
+
+  <script>
+    document.querySelector('#team').textContent = teamName;
+    const app = document.querySelector('#app');
+    const back = '<button onclick="home()">← All lanes</button>';
+
+    function show(html) {
+      app.innerHTML = html;
+      window.scrollTo(0, 0);
+    }
+
+    function home() {
+      const buttons = lanes.map((lane, i) => {
+        const action = done[i] === 4 ? 'Done ✓' : done[i] ? 'Resume →' : 'Play →';
+        return `
+          <button onclick="quiz(${i})">
+            <b class="lane"><i>LANE</i>0${i + 1}</b>
+            <span>${lane.title}<em>${done[i]} of 4 answered</em></span>
+            ${action}
+          </button>`;
+      });
+
+      const notice = total() === 20
+        ? '<button class="primary" onclick="finish()">Show completion to Mason →</button>'
+        : `<p class="note">${instructions}</p>`;
+
+      show(`
+        ${document.querySelector('#checkout').innerHTML}
+        <div class="prizes">${rewards.map(item => '<div>' + item + '</div>').join('')}</div>
+        ${notice}
+        <div class="line">
+          <h2>Your lanes</h2>
+          <small>${total()} / 20 ANSWERED</small>
+        </div>
+        ${buttons.join('')}
+      `);
+    }
+
+    function rules() {
+      show(back + `
+        <div class="card">
+          <h2>How to play</h2>
+          <p>Choose one answer per question. Each choice is final for this attempt. Your score appears after all five lanes.</p>
+          <p>${instructions}</p>
+          <p>No phones aloud out on the floor, please only participate on break or off the clock.</p>
+        </div>
+      `);
+    }
+
+    // 6. Quiz and progress. Reloading clears this attempt.
+    const done = lanes.map(() => 0);
+    const missed = [];
+
+    function total() {
+      return done.reduce((sum, count) => sum + count, 0);
+    }
+
+    function quiz(i) {
+      if (total() === 20) return finish();
+
+      const lane = lanes[i];
+      const number = done[i];
+      if (number === 4) {
+        const next = done.findIndex(count => count < 4);
+        return show(back + `
+          <div class="card">
+            <small>${lane.title} • 4/4</small>
+            <h2>Lane complete!</h2>
+            <p>${total()} of 20 answered</p>
+            <button class="primary" onclick="quiz(${next})">Continue to ${lanes[next].title} →</button>
+          </div>
+        `);
+      }
+
+      const item = lane.questions[number];
+      const choices = [item.correct, item.wrongOne, item.wrongTwo];
+      for (let j = choices.length - 1; j > 0; j--) {
+        const k = Math.floor(Math.random() * (j + 1));
+        [choices[j], choices[k]] = [choices[k], choices[j]];
+      }
+
+      show(back + `
+        <div class="card">
+          <small>Lane 0${i + 1} · ${lane.title} • ${number + 1} OF 4</small>
+          <progress max="4" value="${number}"></progress>
+          <h2>${item.question}</h2>
+          <div id="options"></div>
+          <div aria-live="polite" id="feedback"></div>
+        </div>
+      `);
+
+      const options = app.querySelector('#options');
+      const feedback = app.querySelector('#feedback');
+      for (const choice of choices) {
+        const button = document.createElement('button');
+        button.textContent = choice;
+        options.append(button);
+
+        button.onclick = () => {
+          if (done[i] !== number) return;
+          for (const option of options.children) option.disabled = true;
+          if (choice !== item.correct) missed.push(item);
+          done[i]++;
+
+          if (total() === 20) return finish();
+          button.style.borderColor = '#c00';
+          feedback.innerHTML = `
+            <button class="primary" onclick="quiz(${i})">
+              ${number === 3 ? 'Finish lane' : 'Next question →'}
+            </button>`;
+        };
+      }
+    }
+
+    // 7. Completion screen. Only show coaching after all answers are in.
+    function finish() {
+      if (total() !== 20) return home();
+      const correct = total() - missed.length;
+      const percent = Math.round(100 * correct / total());
+      const review = missed.length ? `
+        <details style="text-align:left; margin-top:20px">
+          <summary style="cursor:pointer">Review missed questions (${missed.length})</summary>
+          ${missed.map(item => `
+            <p><strong>${item.question}</strong></p>
+            <p>Best answer — ${item.correct}</p>
+            <p>${item.tip}</p>
+            <hr>
+          `).join('')}
+        </details>` : '';
+      show(back + `
+        <div class="card receipt">
+          <small>${teamName} • COMPLETE</small>
+          <h2>Congratulations!</h2>
+          <svg class="gift" viewBox="0 0 320 252" aria-hidden="true">
+            <ellipse cx="166" cy="232" rx="114" ry="10" fill="#f6e7dd"/>
+            <g class="stars" fill="#ffb620">
+              <path id="star" d="M58 34q2 18 16 19-14 2-16 19-2-17-16-19 14-1 16-19"/>
+              <use href="#star" x="194" y="26"/>
+              <use href="#star" x="15" y="54"/>
+              <circle cx="228" cy="24" r="4" fill="#c00"/>
+              <circle cx="92" cy="31" r="5" fill="#157953"/>
+              <circle cx="274" cy="118" r="5" fill="#c00"/>
+            </g>
+            <g class="medal">
+              <circle cx="160" cy="66" r="53" fill="#d98a10"/>
+              <circle cx="160" cy="62" r="52" fill="#ffda69"/>
+              <circle cx="160" cy="62" r="44" fill="#fff4c0" stroke="#e4a126" stroke-width="3"/>
+              <text x="160" y="70" text-anchor="middle" font-size="25" font-weight="900" fill="#ae0000">${percent}%</text>
+            </g>
+            <g class="box">
+              <rect x="89" y="146" width="142" height="84" rx="7" fill="#c00"/>
+              <path d="M89 149H231V162H89Z" fill="#9c0016"/>
+              <path d="M146 146H174V230H146Z" fill="#ffd86a"/>
+              <path d="M106 180h19m-9-10v20m76 11h20m-10-10v20" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <g class="lid">
+              <path d="M160 128C71 115 122 54 160 128C198 54 249 115 160 128" fill="none" stroke="#ffc438" stroke-width="12"/>
+              <rect x="80" y="124" width="160" height="30" rx="6" fill="#ed1827"/>
+              <rect x="145" y="124" width="30" height="30" fill="#ffe184"/>
+            </g>
+          </svg>
+          <h2>${correct} out of 20 correct</h2>
+          <p>${congratulations}</p>
+          <div class="note">${claim}</div>
+          <button class="primary replay" onclick="replayGift()">Open the present again</button>
+          ${review}
+          <p>Save a screenshot before reloading. Reload to try again.</p>
+        </div>
+      `);
+    }
+
+    function replayGift() {
+      const gift = app.querySelector('.gift');
+      gift.replaceWith(gift.cloneNode(true));
+    }
+
+    home();
+  </script>
+</body>
+</html>
