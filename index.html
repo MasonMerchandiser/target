@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Checkout Cheer • Service &amp; Engagement</title>
 
-  <!-- EDITING GUIDE for Mason
+  <!-- EDITING GUIDE
     Search for the numbered headings below.
     1. Team messages and rewards
     2. Quiz questions (five lanes of four)
@@ -18,7 +18,7 @@
   <script>
     // 1. Team messages and rewards
     const teamName = "Service & Engagement 2358";
-    const rewards = ["☕ Starbucks drink", "🥪 Chick-fil-A sandwich", "🎁 Gift card"];
+    const rewards = ["☕ Starbucks drink", "🥪 Chick-fil-A sandwich", "🥤 Chick Fil a Milkshake"];
     const instructions = "Answer all 20 questions, then text Mason a screenshot of your results or show him in person." ;
     const congratulations = "Thanks for helping make checkout a little brighter!";
     const claim = "Text Mason a screenshot or show him this screen in person to claim your prize.";
@@ -33,34 +33,34 @@
         questions: [
           // Question 1
           {
-            question: "A guest is scanning aisle signs with both hands full. How do you open?",
-            correct: "Can I help you find something?",
-            wrongOne: "You can check the app.",
-            wrongTwo: "The signs are overhead.",
+            question: "A guest comes to you asks where they can find an item",
+            correct: "Tell them what aisle the item it in, then page someone if needed",
+            wrongOne: "You say we don't have any becuase the item amount is one",
+            wrongTwo: "You say i don't know and walk past them",
             tip: "A specific offer makes it easy to ask for help without putting down their bags."
           },
           // Question 2
           {
-            question: "A guest needs batteries for a toy. What do you check first?",
-            correct: "The battery size and quantity on the package",
-            wrongOne: "Which brand sells best",
-            wrongTwo: "The largest pack in stock",
+            question: "A guest comes up and says, Im here for orientation",
+            correct: "Call for HRe and if not avaiable call for HR ETL",
+            wrongOne: "Tell them to wait at the service desk",
+            wrongTwo: "Call for a team lead to figure it out",
             tip: "Checking the toy’s requirements can save a second trip."
           },
           // Question 3
           {
-            question: "A guest asks where to find gift bags. You’re covering a register. What helps most?",
-            correct: "Give clear directions and offer to call a teammate",
-            wrongOne: "Leave the register to walk them there",
-            wrongTwo: "Point toward the back",
+            question: "A guest asks you to sign off on a delivery, whats next?",
+            correct: "Call a for a leader to come to the desk",
+            wrongOne: "Tell them, they have to go to the back to deliver packages",
+            wrongTwo: "Sign off on the packages because it's one package",
             tip: "Make the next step clear while keeping your station covered."
           },
           // Question 4
           {
-            question: "A guest who uses a wheelchair arrives with a friend. Who do you greet and ask about assistance?",
-            correct: "Speak directly to the guest and ask what works for them",
-            wrongOne: "Ask the friend what the guest needs",
-            wrongTwo: "Start moving the chair to help",
+            question: "A guest comes to you and says there is a spill in checklanes",
+            correct: "Go find the spill and stand next to it, then call a leader",
+            wrongOne: "Tell the Front of Store Attendant that their is a spill at checklanes",
+            wrongTwo: "Let a checklane advocate know there is a spill over the walkie",
             tip: "Let guests choose what assistance they want."
           }
         ]
@@ -73,17 +73,17 @@
           // Question 5
           {
             question: "The shelf price and register price differ. What comes first?",
-            correct: "Acknowledge the difference and check the item and sign",
-            wrongOne: "Promise the lower price immediately",
-            wrongTwo: "Tell the guest the register is always right",
+            correct: "Call for a leader in the area to check floor pricing.",
+            wrongOne: "Promise the lower price immediately, ask for a leader afterwards",
+            wrongTwo: "Tell the guest the register is always right, and keep scanning",
             tip: "Verify size, item and offer dates before following your store’s pricing process."
           },
           // Question 6
           {
             question: "A guest expected a Target Circle deal. What should you check together?",
-            correct: "Offer details and whether their membership was recognized",
-            wrongOne: "Their account password",
-            wrongTwo: "Whether they have a store credit card before checking the offer",
+            correct: "Check their target app and see what items apply for the deal.",
+            wrongOne: "Call for a leader to adjust the circle deal",
+            wrongTwo: "Recommend different items that do apply for the deal",
             tip: "Check eligible items and offer conditions while the guest controls their account."
           },
           // Question 7
@@ -96,10 +96,10 @@
           },
           // Question 8
           {
-            question: "A guest says someone on the phone demands gift cards to settle a bill. What do you do?",
-            correct: "Pause and discreetly involve a leader before proceeding",
-            wrongOne: "Help read the card numbers over the phone",
-            wrongTwo: "Suggest splitting the purchase",
+            question: "A guest says they need help with a gift card balance",
+            correct: "Send the over to Guest Service Desk for assistance",
+            wrongOne: "Leave self checkout to do an gift card inquiry",
+            wrongTwo: "Suggest calling the gift call support line",
             tip: "Urgent demands for gift card numbers are a scam warning. Give the guest room to pause."
           }
         ]
@@ -109,35 +109,35 @@
       {
         title: 'Returns & recovery',
         questions: [
-          // Question 9
+          // Question 
           {
-            question: "A guest opens with “I’ve already explained this twice.” What do you say?",
-            correct: "I’m sorry you’ve had to repeat it. Let me confirm what we know.",
-            wrongOne: "I wasn’t here earlier.",
-            wrongTwo: "You need to start over.",
+            question: "A guest tries to return a Target+ item past the due date",
+            correct: "Call for a leader, then explain that we will have to call the Target+ help line",
+            wrongOne: "Tell them they cannot return it under any circumstance.",
+            wrongTwo: "Tell them, to wait patiently for a manager.",
             tip: "Recognize the frustration and build on the details already available."
           },
           // Question 10
           {
             question: "A gift recipient has no paper receipt. Where do you start?",
             correct: "Ask about a gift receipt or other available proof and check return options",
-            wrongOne: "Guarantee a cash refund",
-            wrongTwo: "Refuse before checking the item",
+            wrongOne: "Call for a leader to approve a return",
+            wrongTwo: "Refuse itme because there is no recipe",
             tip: "Return options vary. Check available documentation and current store guidance first."
           },
           // Question 11
           {
-            question: "You need a leader to resolve a return. How do you hand it off?",
-            correct: "Brief the leader discreetly on the issue and steps tried",
-            wrongOne: "Call out the guest’s details across the counter",
-            wrongTwo: "Walk away as soon as the leader arrives",
+            question: "You have reshop on counter, a drink that busted behind the counter and a drive up here. What's First?",
+            correct: "Clean the Spill and call for a leader",
+            wrongOne: "Clean the reshop",
+            wrongTwo: "Call for backup for drive ups",
             tip: "A short handoff protects privacy and saves the guest from repeating the story."
           },
           // Question 12
           {
             question: "A guest says an item was missing from a bag. What is your next step?",
-            correct: "Ask which item and review the purchase through the store process",
-            wrongOne: "Assume they left it in the car",
+            correct: "Ask which item and go get a replacement off the floor for guest",
+            wrongOne: "Call for a leader",
             wrongTwo: "Offer a replacement without checking",
             tip: "Start with neutral questions and verify the transaction before promising a fix."
           }
