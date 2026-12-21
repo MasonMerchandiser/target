@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Checkout Cheer • Service &amp; Engagement</title>
+  <title>Checkout Trivia • Service &amp; Engagement</title>
 
   <!-- EDITING GUIDE
     Search for the numbered headings below.
@@ -18,9 +18,9 @@
   <script>
     // 1. Team messages and rewards
     const teamName = "Service & Engagement 2358";
-    const rewards = ["☕ Starbucks drink", "🥪 Chick-fil-A sandwich", "🥤 Chick Fil a Milkshake"];
-    const instructions = "Answer all 20 questions, then text Mason a screenshot of your results or show him in person." ;
-    const congratulations = "Thanks for helping make checkout a little brighter!";
+    const rewards = ["☕ Starbucks drink", "🥪 Chick-fil-A sandwich", "🥤 Chick-fil-A milkshake"];
+    const instructions = "Answer all 20 questions, then text Mason a screenshot of your results or show him your results in person.";
+    const congratulations = "Thanks for playing, and merry Christmas! 🎁";
     const claim = "Text Mason a screenshot or show him this screen in person to claim your prize.";
 
     // 2. Quiz questions
@@ -29,195 +29,195 @@
     const lanes = [
       // Lane 1
       {
-        title: 'First impressions',
+        title: 'Warm-up Questions',
         questions: [
           // Question 1
           {
-            question: "A guest comes to you asks where they can find an item",
-            correct: "Tell them what aisle the item it in, then page someone if needed",
-            wrongOne: "You say we don't have any becuase the item amount is one",
-            wrongTwo: "You say i don't know and walk past them",
-            tip: "A specific offer makes it easy to ask for help without putting down their bags."
+            question: "What’s the target time for delivering a Drive Up order to a guest?",
+            correct: "3 minutes",
+            wrongOne: "2 minutes",
+            wrongTwo: "5 minutes",
+            tip: "Missing the time goal can increase the risk of handing off the wrong order."
           },
           // Question 2
           {
-            question: "A guest comes up and says, Im here for orientation",
-            correct: "Call for HRe and if not avaiable call for HR ETL",
-            wrongOne: "Tell them to wait at the service desk",
-            wrongTwo: "Call for a team lead to figure it out",
-            tip: "Checking the toy’s requirements can save a second trip."
+            question: "What are the return windows for unopened and opened electronics?",
+            correct: "30 days for unopened items and 14 days for opened items",
+            wrongOne: "30 days for all electronics",
+            wrongTwo: "90 days unless the item is a digital game",
+            tip: "These return windows reflect agreements with our retail partners."
           },
           // Question 3
           {
-            question: "A guest asks you to sign off on a delivery, whats next?",
-            correct: "Call a for a leader to come to the desk",
-            wrongOne: "Tell them, they have to go to the back to deliver packages",
-            wrongTwo: "Sign off on the packages because it's one package",
-            tip: "Make the next step clear while keeping your station covered."
+            question: "What time do hourly restroom checks begin?",
+            correct: "10 a.m.",
+            wrongOne: "7 a.m.",
+            wrongTwo: "8 a.m.",
+            tip: "Starting at 10 a.m. gives the cleaning crew time to finish."
           },
           // Question 4
           {
-            question: "A guest comes to you and says there is a spill in checklanes",
-            correct: "Go find the spill and stand next to it, then call a leader",
-            wrongOne: "Tell the Front of Store Attendant that their is a spill at checklanes",
-            wrongTwo: "Let a checklane advocate know there is a spill over the walkie",
-            tip: "Let guests choose what assistance they want."
-          }
+            question: "What should you do with a damaged item?",
+            correct: "Defect it out and place it in the designated area.",
+            wrongOne: "Put it in the salvage box.",
+            wrongTwo: "Put it in ESIM without a yellow tag.",
+            tip: "Check the system for instructions on where to put the item."         
+			}
         ]
       },
 
       // Lane 2
       {
-        title: 'Checkout confidence',
+        title: 'Checklanes',
         questions: [
           // Question 5
           {
-            question: "The shelf price and register price differ. What comes first?",
-            correct: "Call for a leader in the area to check floor pricing.",
-            wrongOne: "Promise the lower price immediately, ask for a leader afterwards",
-            wrongTwo: "Tell the guest the register is always right, and keep scanning",
-            tip: "Verify size, item and offer dates before following your store’s pricing process."
+            question: "The shelf price and the register price differ. What should you do?",
+            correct: "Apply the 50/50 rule, offer the lower price, and then notify a leader.",
+            wrongOne: "Give the guest the lower price and move on.",
+            wrongTwo: "Tell the guest the register is always right and keep scanning.",
+            tip: "If you’re unsure whether the rule applies, ask a leader to decide."
           },
           // Question 6
           {
-            question: "A guest expected a Target Circle deal. What should you check together?",
-            correct: "Check their target app and see what items apply for the deal.",
-            wrongOne: "Call for a leader to adjust the circle deal",
-            wrongTwo: "Recommend different items that do apply for the deal",
-            tip: "Check eligible items and offer conditions while the guest controls their account."
+            question: "A guest reports a spill near the checklanes. What should you do?",
+            correct: "Stop what you’re doing, help clean up the spill, and call a front of store attendant (FOSA) or a leader.",
+            wrongOne: "Notify the front of store attendant about the spill and keep scanning.",
+            wrongTwo: "Use the walkie to tell a checklane advocate about the spill.",
+            tip: "Respond to spills right away. Guest and team member safety comes first."
           },
           // Question 7
           {
-            question: "A guest is buying detergent, bread and eggs. How do you bag them?",
-            correct: "Separate detergent from food and protect fragile items",
-            wrongOne: "Put detergent on top of the bread",
-            wrongTwo: "Pack everything together to use fewer bags",
-            tip: "Keep chemicals away from groceries and prevent crushing."
+            question: "A guest is buying detergent, bread, and eggs. How should you bag them?",
+            correct: "Keep the detergent separate from the food and place the bread on top of the eggs.",
+            wrongOne: "Bag the detergent with the bread and put the eggs in a separate bag.",
+            wrongTwo: "Pack everything together to use fewer bags.",
+            tip: "Keep chemicals away from groceries and protect fragile items from being crushed."
           },
           // Question 8
           {
-            question: "A guest says they need help with a gift card balance",
-            correct: "Send the over to Guest Service Desk for assistance",
-            wrongOne: "Leave self checkout to do an gift card inquiry",
-            wrongTwo: "Suggest calling the gift call support line",
-            tip: "Urgent demands for gift card numbers are a scam warning. Give the guest room to pause."
+            question: "A guest needs help checking a gift card balance. What should you do?",
+            correct: "Direct the guest to the Guest Service Desk for assistance.",
+            wrongOne: "Leave self-checkout to look up the gift card balance.",
+            wrongTwo: "Suggest calling the gift card support line.",
+            tip: "The Guest Service Desk can help the guest check the balance while you keep self-checkout covered."
           }
         ]
       },
 
       // Lane 3
       {
-        title: 'Returns & recovery',
+        title: 'Service Desk',
         questions: [
           // Question 
           {
-            question: "A guest tries to return a Target+ item past the due date",
-            correct: "Call for a leader, then explain that we will have to call the Target+ help line",
-            wrongOne: "Tell them they cannot return it under any circumstance.",
-            wrongTwo: "Tell them, to wait patiently for a manager.",
-            tip: "Recognize the frustration and build on the details already available."
+            question: "A guest wants to return a Target Plus item after the return window has closed. What should you do?",
+            correct: "Explain that you’ll need to call Target Plus for assistance.",
+            wrongOne: "Tell the guest that returns are never allowed after the deadline and ask them to leave.",
+            wrongTwo: "Ask the guest to wait for a manager to help them.",
+            tip: "If the guest still needs help after you’ve explained the options, call a leader."
           },
           // Question 10
           {
-            question: "A gift recipient has no paper receipt. Where do you start?",
-            correct: "Ask about a gift receipt or other available proof and check return options",
-            wrongOne: "Call for a leader to approve a return",
-            wrongTwo: "Refuse itme because there is no recipe",
-            tip: "Return options vary. Check available documentation and current store guidance first."
+            question: "Someone says, “I’m here for orientation.” What should you do?",
+            correct: "Call the HRE. If they’re unavailable, call the HR ETL.",
+            wrongOne: "Ask the person to wait at the Guest Service Desk.",
+            wrongTwo: "Call a team lead to figure out what to do.",
+            tip: "HR is expecting the new team member. Let them know the person has arrived."
           },
           // Question 11
           {
-            question: "You have reshop on counter, a drink that busted behind the counter and a drive up here. What's First?",
-            correct: "Clean the Spill and call for a leader",
-            wrongOne: "Clean the reshop",
-            wrongTwo: "Call for backup for drive ups",
-            tip: "A short handoff protects privacy and saves the guest from repeating the story."
+            question: "There’s a line at the Guest Service Desk, a drink has spilled behind the counter, and a Drive Up guest has arrived. What should you do first?",
+            correct: "Clean up the spill and call a front of store attendant if needed.",
+            wrongOne: "Start helping guests in line and leave the spill for someone else.",
+            wrongTwo: "Call for Drive Up backup and start helping guests at the desk.",
+            tip: "Address the hazard immediately to protect team members and guests."
           },
           // Question 12
           {
-            question: "A guest says an item was missing from a bag. What is your next step?",
-            correct: "Ask which item and go get a replacement off the floor for guest",
-            wrongOne: "Call for a leader",
-            wrongTwo: "Offer a replacement without checking",
-            tip: "Start with neutral questions and verify the transaction before promising a fix."
+            question: "A guest says an item is missing from their bag. What should you do next?",
+            correct: "Confirm the item is missing, then get a replacement from the sales floor for the guest.",
+            wrongOne: "Call a leader to report that a guest is missing an item.",
+            wrongTwo: "Offer a replacement and get the item from the sales floor without checking first.",
+            tip: "Always verify that the item is missing. Call Assets Protection (AP) if needed."
           }
         ]
       },
 
       // Lane 4
       {
-        title: 'Pickup & Drive Up',
+        title: 'Execution',
         questions: [
           // Question 13
           {
-            question: "A guest arrives with an order confirmation but no ready notice. What do you do?",
-            correct: "Check the order status and explain the next notification",
-            wrongOne: "Promise it will be ready in five minutes",
-            wrongTwo: "Mark it complete so they can leave",
-            tip: "A confirmation tells you an order was placed. Check readiness before giving a pickup estimate."
+            question: "You receive a food safety warning for a Drive Up bag while helping a guest. What should you do next?",
+            correct: "Finish helping the guest, then put the bag in the refrigerator.",
+            wrongOne: "Deliver a Drive Up order first, then refrigerate the bag when you return.",
+            wrongTwo: "Ask a busy team member to put the bag in the refrigerator.",
+            tip: "The team member you ask may also be helping a guest."
           },
           // Question 14
           {
-            question: "Two pickup orders have the same last name. What matters most?",
-            correct: "Verify the order using the approved pickup process",
-            wrongOne: "Choose the one with more bags",
-            wrongTwo: "Show both orders to the guest",
-            tip: "Matching names alone can lead to a mix-up and expose another guest’s information."
+            question: "A guest at checkout asks why a Target Circle deal didn’t apply. What should you do?",
+            correct: "Check for the deal in the guest’s app. If it’s missing, offer to sign the guest up for Target Circle at the register.",
+            wrongOne: "Tell the guest to ask about deals at the Guest Service Desk.",
+            wrongTwo: "Change the price without checking the deal, then ask a leader for help.",
+            tip: "Think about what you’d want someone to check if you were the shopper."
           },
           // Question 15
           {
-            question: "You find a leaking bottle while staging a pickup. What now?",
-            correct: "Set it aside safely and get help resolving the damaged item",
-            wrongOne: "Double bag it and keep going",
-            wrongTwo: "Remove it without updating anyone",
-            tip: "Prevent further damage and follow the store process to correct the order."
+            question: "There’s a reshop cart behind the Guest Service Desk. What should you do?",
+            correct: "Check whether you have time to step away and sort the reshop.",
+            wrongOne: "Ask another team member to sort it because they don’t look busy.",
+            wrongTwo: "Leave it there because you weren’t the one who put it there.",
+            tip: "Sorting reshop when you have time helps the whole team."
           },
           // Question 16
           {
-            question: "The guest asks you to load bags beside a fragile cake in the trunk. What helps?",
-            correct: "Confirm a safe spot and keep heavy bags away from the cake",
-            wrongOne: "Stack bags on the cake box",
-            wrongTwo: "Move their personal belongings without asking",
-            tip: "Ask before moving belongings and load with the trip home in mind."
+            question: "Someone asks you to sign for a delivery. What should you do next?",
+            correct: "Call a leader to the Guest Service Desk.",
+            wrongOne: "Tell the person to deliver the packages at the back of the store.",
+            wrongTwo: "Sign for the delivery because it’s only one package.",
+            tip: "Leave delivery signatures to a leader. Signing for a package could create a liability for Target."
           }
         ]
       },
 
       // Lane 5
       {
-        title: 'Holiday teamwork',
+        title: 'Teamwork',
         questions: [
           // Question 17
           {
-            question: "Checkout lines are growing quickly. What should a call for help include?",
-            correct: "Location, current need and how much help would be useful",
-            wrongOne: "A guest’s name and purchases",
-            wrongTwo: "Just say it’s busy",
-            tip: "A clear request like “Can we get one more cashier at the front?” helps teammates respond."
+            question: "You notice there are few or no carts left in the vestibule. What should you do?",
+            correct: "Call the front of store attendant to let them know carts are running low.",
+            wrongOne: "Call a leader to bring in more carts.",
+            wrongTwo: "Go outside without a vest and get the carts yourself.",
+            tip: "The attendant may be working elsewhere. Let them know as soon as carts start running low."
           },
           // Question 18
           {
-            question: "You spot spilled coffee near the entrance during a rush. What comes first?",
-            correct: "Keep people away and call for cleanup support",
-            wrongOne: "Leave the spill to find supplies without coverage",
-            wrongTwo: "Finish helping the line first",
-            tip: "Keep the area covered while help is on the way and follow spill procedures."
+            question: "You’re uncomfortable checking a restroom alone. What should you do?",
+            correct: "Ask another team member to come with you and watch the entrance.",
+            wrongOne: "Complete all the restroom checks by yourself.",
+            wrongTwo: "Call a leader to check the other restrooms.",
+            tip: "Having a teammate watch the entrance helps prevent interruptions during the check."
           },
           // Question 19
           {
-            question: "A teammate is taking over your lane. What should you share?",
-            correct: "Any unresolved issue and who is already helping",
-            wrongOne: "Personal opinions about the last guest",
-            wrongTwo: "Nothing until they discover the problem",
-            tip: "A concise handoff keeps the next teammate from duplicating work."
+            question: "You notice a line at the Guest Service Desk while taking a Drive Up order outside. What should you do?",
+            correct: "Ask your teammates to cover the desk while you deliver the order.",
+            wrongOne: "Call a leader for backup.",
+            wrongTwo: "Stop delivering the Drive Up order and start helping guests at the desk.",
+            tip: "Let the guests in line know that someone will be with them shortly."
           },
           // Question 20
           {
-            question: "A teammate finds the last toy a guest needed. How do you recognize them?",
-            correct: "Thank them for the specific action and its impact",
-            wrongOne: "Only mention how long it took",
-            wrongTwo: "Wait for the guest to thank them",
-            tip: "Specific recognition shows which behaviors made the guest’s day easier."
+            question: "The reshop cart at self-checkout is overflowing. What should you do next?",
+            correct: "Turn off a checkout light, take the full cart to the Guest Service Desk, and swap it for an empty one.",
+            wrongOne: "Leave self-checkout unattended while you take the cart to the Guest Service Desk.",
+            wrongTwo: "Call someone from the Guest Service Desk to swap the carts.",
+            tip: "Make sure self-checkout stays covered. The team at the Guest Service Desk may also be busy."
           }
         ]
       }
@@ -730,7 +730,7 @@
   <footer>
   
   <p>Reloading starts a new quiz.</p>
-  <p>Unofficial Target Website. Not for resale or re-use. Will be deleted 12/25</p>
+  <p>Unofficial Target website. Not for resale or reuse. This site will be removed on December 25.</p>
   <p>https://opensource.target.com/Terms</p>
   
   </footer>
@@ -739,8 +739,8 @@
   <template id="checkout">
     <section>
       <div>
-        <small>FRONT END TRIVIA</small>
-        <h1>Checkout<br>Cheer!</h1>
+        <small>FRONT END</small>
+        <h1>Checkout<br>Trivia</h1>
         <p>20 questions.<br>Play in any order.</p>
       </div>
       <svg viewBox="0 0 360 285" aria-hidden="true">
@@ -832,7 +832,7 @@
           <h2>How to play</h2>
           <p>Choose one answer per question. Each choice is final for this attempt. Your score appears after all five lanes.</p>
           <p>${instructions}</p>
-          <p>No phones aloud out on the floor, please only participate on break or off the clock.</p>
+          <p>Phones aren’t allowed on the sales floor. Please participate only during your break or when you’re off the clock.</p>
         </div>
       `);
     }
